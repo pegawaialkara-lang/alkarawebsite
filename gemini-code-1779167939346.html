@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkari Group | Thriving in Ad(ventures)</title>
+    <meta name="description" content="Alkari Group is a premier Jakarta-based holding company established in 2020, specializing in corporate consultation, retail distribution, and electronics.">
+    
+    <!-- Google Fonts: Cormorant Garamond (Elegant, Flowing Serif) + DM Sans (Soft, Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables - Lighter Dark Theme */
+        :root {
+            --bg-top: #3a3b40;      
+            --bg-bottom: #1c1c1f;   
+            --text-primary: #ffffff;
+            --text-secondary: #d1d1d1;
+            --border-color: rgba(255, 255, 255, 0.2);
+            --surface-color: rgba(255, 255, 255, 0.08); 
+            --surface-hover: rgba(255, 255, 255, 0.12);
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-weight: 300;
+            line-height: 1.75;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* Latar Belakang Gedung Elegan (Fixed Overlay) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=2000&auto=format&fit=crop&grayscale=1');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.07; 
+            z-index: -1;
+            pointer-events: none; 
+            mix-blend-mode: luminosity;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 500; /* Lebih lembut dari bold */
+        }
+
+        a, button {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(40,41,45,0.95) 0%, rgba(40,41,45,0) 100%);
+            z-index: 1000;
+            transition: background 0.3s ease, padding 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(35, 36, 40, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Logo Styling */
+        .brand-logo {
+            height: 35px; 
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .brand-fallback {
+            font-size: 1.6rem;
+            letter-spacing: 0.05em;
+            font-family: var(--font-heading);
+            font-weight: 600;
+        }
+
+        /* Nav Links (Desktop) */
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .nav-links a {
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-secondary);
+        }
+
+        /* Hamburger Menu (Mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1001; 
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background-color: var(--text-primary);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Get Started Button */
+        .get-started-btn {
+            background: var(--surface-color);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--text-primary);
+            padding: 0.7rem 1.6rem;
+            border-radius: 8px; 
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.85rem;
+            font-family: var(--font-body);
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .get-started-btn:hover {
+            background: var(--text-primary);
+            color: #222;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 500; 
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            max-width: 1000px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 strong {
+            font-style: italic; 
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            font-weight: 300;
+        }
+
+        /* Sections Grid & Flexbox */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4vw, 2.8rem);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .section-header .line {
+            width: 60px;
+            height: 1px; /* Dibuat lebih tipis agar lebih elegan */
+            background-color: var(--text-primary);
+            margin: 0 auto;
+        }
+
+        /* About Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .about-text p:first-of-type::first-letter {
+            font-size: 4rem;
+            float: left;
+            margin-right: 0.8rem;
+            line-height: 0.8;
+            font-family: var(--font-heading);
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 500px;
+            background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop&grayscale=1');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+        }
+
+        /* Cards Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .glass-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(12px);
+            padding: 3rem 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            background: var(--surface-hover);
+            border-color: rgba(255,255,255,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .glass-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.02em; /* Font serif di body text lebih bagus tidak di-uppercase penuh */
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .glass-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 5%;
+            text-align: center;
+            background: rgba(30, 31, 35, 0.85);
+            backdrop-filter: blur(10px);
+            position: relative; 
+        }
+
+        .footer-logo {
+            height: 35px;
+            margin: 0 auto 1.5rem auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-family: var(--font-heading);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+            color: var(--text-primary);
+        }
+
+        .footer-copy {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            font-weight: 300;
+        }
+
+        /* Modal Form (Timbul & Firm) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); 
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 5%;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #38393e, #2c2d32);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 16px; 
+            padding: 3.5rem 3rem;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.5), 
+                        inset 0 1px 0 rgba(255,255,255,0.15);
+            max-height: 90vh; 
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1.5rem; right: 1.5rem;
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: sans-serif;
+            font-weight: 300;
+            width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .close-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .modal-content h2 {
+            font-size: clamp(1.8rem, 3vw, 2.2rem);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-content p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group input, 
+        .input-group textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+            border-radius: 8px; 
+            padding: 1rem 1.2rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, 
+        .input-group textarea:focus {
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(0,0,0,0.25);
+            box-shadow: 0 0 10px rgba(255,255,255,0.1);
+        }
+
+        .input-group input::placeholder, 
+        .input-group textarea::placeholder {
+            color: #a0a0a0;
+        }
+
+        .submit-btn {
+            background-color: var(--text-primary);
+            color: #222;
+            border: none;
+            border-radius: 8px;
+            padding: 1.1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255,255,255,0.15);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            background-color: #e0e0e0;
+            box-shadow: 0 12px 25px rgba(255,255,255,0.25);
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------------------------------------
+           Responsive Design (Media Queries)
+        ---------------------------------------- */
+        
+        @media (max-width: 900px) {
+            .hamburger {
+                display: flex; 
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%; 
+                width: 260px;
+                height: 100vh;
+                background: rgba(45, 46, 50, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: right 0.4s cubic-bezier(0.77, 0.2, 0.05, 1);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+            }
+
+            .nav-links.active {
+                right: 0; 
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 5%; 
+            }
+            .about-image {
+                height: 350px;
+            }
+            .modal-content {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="brand" aria-label="Alkari Group Home">
+            <img src="logo.png" alt="Alkari Group" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="brand-fallback" style="display:none;">Alkari Group</span>
+        </a>
+        
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="nav-links" id="nav-links">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#subsidiaries">Subsidiaries</a>
+            <a href="#career">Career</a>
+            <a href="#contact">Contact Us</a>
+            <button id="openModalBtn" class="get-started-btn">Get Started</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="fade-up">
+            <h1>Thriving in <strong>Ad(ventures)</strong>,<br>turning Vision Into Reality.</h1>
+            <p>Preserving Legacy. Cultivating the Future.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header fade-up">
+            <h2>Our Heritage</h2>
+            <div class="line"></div>
+        </div>
+        <div class="about-grid">
+            <div class="about-text fade-up">
+                <p>Established in 2020, Alkari Group is a Jakarta-based holding and consulting platform focused on building enduring value across a growing portfolio of businesses and strategic ventures. With a long-term perspective and disciplined approach, we partner with organizations navigating growth, transformation, and operational complexity in an increasingly dynamic landscape.</p>
+                <p>As businesses evolve, clarity can become difficult to maintain. Decision-making slows, systems become fragmented, and momentum begins to weaken under growing demands. Alkari Group works closely with companies to restore structure, strengthen direction, and create operational alignment that supports sustainable progress without unnecessary complication.</p>
+                <p>Guided by agility, stewardship, and strategic thinking, we believe growth should be intentional—not reactive. Through our advisory capabilities and collaborative approach, Alkari Group continues to cultivate opportunities that create resilience, long-term impact, and meaningful value across industries.</p>
+                <p>Furthermore, our core operational strength lies in strategic corporate consulting, robustly supported by our active subsidiaries operating within the retail distribution of apparel and consumer electronics.</p>
+            </div>
+            <div class="about-image fade-up"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header fade-up">
+            <h2>Our Services</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid-container">
+            <div class="glass-card fade-up">
+                <h3>Strategic Consulting</h3>
+                <p>Delivering elite corporate advisory, operational restructuring, and management consulting. We optimize enterprise architecture to restore operational clarity and foster institutional longevity.</p>
+            </div>
+            <div class="glass-card fade-up">
+                <h3>Venture Cultivation</h3>
+                <p>Identifying and nurturing high-potential market opportunities. We deploy disciplined capital and strategic stewardship to guide early and mid-stage ventures toward scalable success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subsidiaries Section (Updated) -->
+    <section id="subsidiaries">
+        <div class="section-header fade-up">
+            <h2>Our Subsidiaries</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid-container">
+            <!-- PT Alkari Ventures Catalyst -->
+            <div class="glass-card fade-up">
+                <h3>PT Alkari Ventures Catalyst</h3>
+                <p>Focused on strategic growth, business advisory, and venture development, the company serves as a catalyst for emerging opportunities across industries. Through structured execution and forward-looking strategy, it supports businesses in navigating expansion, transformation, and long-term value creation.</p>
+            </div>
+            
+            <!-- PT Alkari Technologies Indonesia -->
+            <div class="glass-card fade-up">
+                <h3>PT Alkari Technologies Indonesia</h3>
+                <p>Dedicated to technology-driven solutions and digital advancement, the company operates across modern technology initiatives, systems development, and scalable innovation. With adaptability at its core, it seeks to bridge operational efficiency with the evolving demands of the digital economy.</p>
+            </div>
+
+            <!-- PT Alkari Apparel Indonesia -->
+            <div class="glass-card fade-up">
+                <h3>PT Alkari Apparel Indonesia</h3>
+                <p>Built around contemporary apparel and lifestyle development, the company focuses on creating products that balance identity, quality, and market relevance. Combining modern aesthetics with disciplined brand direction, it aims to establish a lasting presence within the evolving fashion landscape.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area (Career & Contact Anchors) -->
+    <footer id="contact">
+        <div id="career" style="position: absolute; top: -100px;"></div>
+        
+        <img src="logo.png" alt="Alkari Group" class="footer-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="footer-logo-text" style="display:none;">Alkari Group</div>
+        
+        <div class="footer-copy">
+            &copy; 2025 PT Alkara Indonesia Megapersada. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Get Started Modal Form -->
+    <div id="formModal" class="modal-overlay">
+        <div class="modal-content">
+            <span id="closeModalBtn" class="close-btn">&times;</span>
+            <h2>Let's Get To Work</h2>
+            <p>Fill out the form below, and we'll get back to you soon.</p>
+            
+            <form id="contactForm">
+                <div class="input-group">
+                    <input type="text" id="name" name="name" placeholder="Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="company" name="company" placeholder="Company" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="message" name="message" placeholder="Message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // Navbar Styling on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Hamburger Menu Logic
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const navItems = navLinks.querySelectorAll('a');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('formModal');
+        const openBtn = document.getElementById('openModalBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const form = document.getElementById('contactForm');
+
+        openBtn.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) {
+                toggleMenu();
+            }
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; 
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; 
+        }
+
+        // Form Submission Logic
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            if (form.checkValidity()) {
+                closeModal(); 
+                form.reset(); 
+                window.scrollTo({ top: 0, behavior: 'smooth' }); 
+            }
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
